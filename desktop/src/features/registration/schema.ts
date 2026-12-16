@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-// Provisional frontend rules; align these with the Go API when it is connected.
 export const registrationSchema = z.object({
   username: z
     .string()
@@ -13,8 +12,14 @@ export const registrationSchema = z.object({
     ),
   password: z
     .string()
-    .min(8, "Придумай пароль из 8 или более символов.")
-    .max(128, "Пароль должен содержать не больше 128 символов."),
+    .refine(
+      (value) => Array.from(value).length >= 15,
+      "Придумай пароль из 15 или более символов."
+    )
+    .refine(
+      (value) => Array.from(value).length <= 128,
+      "Пароль должен содержать не больше 128 символов."
+    ),
 });
 
 export type RegistrationValues = z.infer<typeof registrationSchema>;
