@@ -1,0 +1,5 @@
+version: 3
+tasks:
+  run:
+    desc: Run server
+    cmd: go run ./cmd/server
